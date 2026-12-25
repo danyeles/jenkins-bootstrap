@@ -8,7 +8,9 @@ pipelineJob('ArrSeed') {
                     remote {
                         url('https://github.com/danyeles/jenkins-infra.git')
                     }
-                    branch('*/main')
+                    // jenkins-infra uses master. JCasC recreates this job on every Jenkins start,
+                    // so a branch changed in the UI is overwritten: change it here.
+                    branch('*/master')
                 }
             }
             scriptPath('seed.groovy')

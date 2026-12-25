@@ -10,7 +10,9 @@ RUN apt-get update && \
       jq \
       wget \
       curl \
-      util-linux && \
+      util-linux \
+      ansible \
+      openssh-client && \
     curl -fsSL https://github.com/mikefarah/yq/releases/download/v4.49.2/yq_linux_amd64 \
       -o /usr/local/bin/yq && \
     chmod +x /usr/local/bin/yq && \

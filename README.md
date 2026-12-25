@@ -26,7 +26,7 @@ Rebuild a single-node Jenkins controller for the home media infrastructure using
 ## What is managed here
 
 - `docker-compose.yml` runs Jenkins, publishes ports `8080` and `50000`, persists `./jenkins_home`, and mounts the Docker socket.
-- `Dockerfile` derives from `jenkins/jenkins:lts`, installs the Docker CLI and Mike Farah `yq` v4 used by pipelines, and installs plugins with the official `jenkins-plugin-cli` during image build.
+- `Dockerfile` derives from `jenkins/jenkins:lts`, installs the Docker CLI, Mike Farah `yq` v4 and Ansible used by pipelines, and installs plugins with the official `jenkins-plugin-cli` during image build.
 - `plugins.txt` declares the required Jenkins plugins, including Pipeline Utility Steps for `readYaml`; plugin dependencies are resolved by the plugin manager.
 - `casc/jenkins.yaml` sets the system message and controller executors, then loads the seed-job DSL file.
 - `casc/libraries.yaml` registers the public shared library using HTTPS and the `main` branch.
